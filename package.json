@@ -1,0 +1,123 @@
+{
+  "name": "rimtone",
+  "displayName": "Rimtone",
+  "description": "A Modern UI compatible workspace identity indicator for VS Code.",
+  "version": "0.4.0",
+  "publisher": "yunusemreyasar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yunusemreyasar/rimtone.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "workspace",
+    "color",
+    "identity",
+    "peacock",
+    "modern ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:rimtone.selectColor",
+    "onCommand:rimtone.enterColor",
+    "onCommand:rimtone.useAutomaticColor",
+    "onCommand:rimtone.toggleLabel",
+    "onCommand:rimtone.reset"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rimtone.selectColor",
+        "title": "Select Workspace Color",
+        "category": "Rimtone",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "rimtone.enterColor",
+        "title": "Enter Custom Hex Color",
+        "category": "Rimtone"
+      },
+      {
+        "command": "rimtone.useAutomaticColor",
+        "title": "Use Automatic Workspace Color",
+        "category": "Rimtone"
+      },
+      {
+        "command": "rimtone.toggleLabel",
+        "title": "Toggle Workspace Name",
+        "category": "Rimtone"
+      },
+      {
+        "command": "rimtone.reset",
+        "title": "Reset Workspace Identity",
+        "category": "Rimtone"
+      }
+    ],
+    "configuration": {
+      "title": "Rimtone",
+      "properties": {
+        "rimtone.color": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "pattern": "^(#[0-9A-Fa-f]{6})?$",
+          "markdownDescription": "Workspace identity colour as a 6-digit hex value, for example `#42B883`. Leave empty to derive a stable colour from the workspace path."
+        },
+        "rimtone.applyToTitleBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Tint the title bar along the top edge with the workspace colour. Requires `#window.titleBarStyle#` to be `custom`. With `#workbench.experimental.modernUI#` enabled, VS Code also uses this colour for the shell behind the floating panels."
+        },
+        "rimtone.applyToActivityBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Tint the activity bar on the left edge with the workspace colour."
+        },
+        "rimtone.applyToStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Tint the status bar along the bottom edge with the workspace colour."
+        },
+        "rimtone.alignment": {
+          "type": "string",
+          "enum": ["left", "right"],
+          "default": "left",
+          "description": "Side of the status bar where the workspace identity is shown. Requires window reload after changing."
+        },
+        "rimtone.priority": {
+          "type": "number",
+          "default": 10000,
+          "description": "Status bar priority. Higher values place the beacon farther left within its alignment group."
+        },
+        "rimtone.showName": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show the workspace name next to the colored beacon. Can be overridden per workspace with the toggle command."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
