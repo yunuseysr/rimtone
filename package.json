@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yunusemreyasar/rimtone.git"
+    "url": "https://github.com/yunuseysr/rimtone.git"
   },
   "engines": {
     "vscode": "^1.96.0"
