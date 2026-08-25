@@ -23,12 +23,7 @@
     "modern ui"
   ],
   "activationEvents": [
-    "onStartupFinished",
-    "onCommand:rimtone.selectColor",
-    "onCommand:rimtone.enterColor",
-    "onCommand:rimtone.useAutomaticColor",
-    "onCommand:rimtone.toggleLabel",
-    "onCommand:rimtone.reset"
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "contributes": {
