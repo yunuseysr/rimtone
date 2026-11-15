@@ -11,6 +11,21 @@ bottom.
 
 The editor chrome is left alone — the point is a peripheral frame, not a repainted workbench.
 
+## Install
+
+Build the extension package and install it:
+
+```bash
+git clone https://github.com/yunuseysr/rimtone.git
+cd rimtone
+npm install
+npm run package
+code --install-extension rimtone-0.4.0.vsix
+```
+
+or in VS Code: Extensions view → `⋯` → **Install from VSIX…**. Requires VS Code 1.96+
+(VS Code–based editors such as VSCodium work too).
+
 ## How it works
 
 The colour is written into `workbench.colorCustomizations` in the workspace's
